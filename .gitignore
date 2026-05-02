@@ -1,0 +1,9 @@
+# Local editor files
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Temporary research artifacts
+*.tmp
+research-notes/
