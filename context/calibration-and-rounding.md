@@ -42,7 +42,7 @@ Calibration 的本质是：在模型前向传播过程中收集激活统计量�
 - **Percentile**：采用 99.9% 或 99.99% 分位数作为范围上限，主动截断极端 outlier。这是工业界最广泛使用的策略之一，在精度与鲁棒性之间取得了良好平衡。
 - **MSE-optimal（如 OMSE）**：求解区间 `[a, b]`，使得量化后的张量与原张量之间的 MSE 最小。这通常通过直方图搜索或解析近似完成，比 min-max 更精细，但计算开销也更高。
 
-对于 PLQ（Piecewise Linear Quantization），calibration 的职责更进一步：它不仅需要确定整体范围，还需要确定**分段断点（breakpoints）**。这些断点通常基于激活分布的百分位数或聚类结果来放置——outlier 越稀疏的区域，断点间隔越大；数据密集的区域，断点间隔越小。
+对于 PLQ（Piecewise Linear Quantization），calibration 的职责更进一步：它不仅需要确定整体范围，还需要确定**分段断点（breakpoints）**。这些断点通常基于激活分布的百分位数或聚类结果来放置——outlier 越稀疏的区域，断点间隔越大；数据密集的区域，断点间隔越小。断点的选择直接决定了 PLQ 的表达能力：过多的分段会增加硬件实现复杂度与存储开销，过少的分段则无法有效覆盖长尾分布中的 outlier。因此，PLQ 的 calibration 本质上是一个在"精度收益"与"硬件成本"之间的联合优化问题。
 
 ### 3.2 Rounding：舍入策略
 
@@ -56,7 +56,7 @@ round(x_i / s + v_i)
 
 其中 `v_i = 0` 表示"向下舍入"，`v_i = 1` 表示"向上舍入"。优化目标是在 calibration 数据上最小化层输出的 MSE。
 
-关键 trick 在于：优化过程中将 `v_i` 松弛为连续变量 `[0, 1]`，配合一个温度系数逐渐退火的 soft mask（类似 Gumbel-softmax 的思想），使得整个问题可以通过梯度下降求解。优化结束后再将 `v_i` 硬化为 `0` 或 `1`。
+关键 trick 在于：优化过程中将 `v_i` 松弛为连续变量 `[0, 1]`，配合一个温度系数逐渐退火的 soft mask（类似 Gumbel-softmax 的思想），使得整个问题可以通过梯度下降求解。优化结束后再将 `v_i` 硬化为 `0` 或 `1`。值得注意的是，AdaRound 的优化仅作用于 rounding 决策，而不改变 scale 与 zero_point——这意味着它可以在任何已标定的量化器之上作为后处理步骤叠加使用，无需重新收集激活统计量。
 
 **数学形式化**：给定权重矩阵 `W`、scale `s`、calibration 激活 `X`，AdaRound 求解：
 
@@ -71,7 +71,7 @@ Rounding 解决的是"如何最优地舍入"，而 reconstruction 解决的是"�
 - **BRECQ** 将模型划分为若干 block（如一个 residual block），先量化整个 block 的权重，然后固定这些量化值，通过最小化 block 输出误差来重构 block 内尚未量化的权重。它引入 Fisher 信息作为权重重要性的度量，优先保护对输出影响大的权重。
 - **GPTQ** 采用更激进的策略：逐行（或逐列）量化权重矩阵，每次量化一个权重 `w_i` 后，立即用 Optimal Brain Surgeon（OBS）的解析公式更新该行中所有尚未量化的权重。核心洞察是：量化 `w_i` 引入的误差可以被同一行中其他权重的调整所"吸收"。
 
-GPTQ 的优势在于它是**quantizer-agnostic**的——无论底层使用 uniform quantization、PLQ 还是 VQ，OBS 的补偿框架都可以直接套用。这也是 GPTQ 能在 GPT 系列大模型上迅速普及的原因之一。
+GPTQ 的优势在于它是**quantizer-agnostic**的——无论底层使用 uniform quantization、PLQ 还是 VQ，OBS 的补偿框架都可以直接套用。这也是 GPTQ 能在 GPT 系列大模型上迅速普及的原因之一。从计算复杂度来看，GPTQ 的 OBS 更新是解析形式的，每行仅需一次矩阵求逆（或利用逆矩阵的递推公式避免重复计算），因此即使面对数百亿参数的模型，也能在单张 GPU 上于数小时内完成全部权重的量化与重构。
 
 ## 4. 与 VQ / PLQ 主线的连接
 
@@ -82,21 +82,21 @@ PLQ 的 calibration 负担比 uniform quantization 更重。以 PWLQ 为代表�
 1. **分段断点**：通常基于 activation 分布的百分位数或聚类结果。
 2. **每段的 scale 与 zero_point**：在断点确定后，对每一段独立执行标准标定流程。
 
-Percentile 方法对 PLQ 尤为重要，因为 outlier 的分布直接决定了断点应该放在哪里。如果 outlier 集中在尾部，PLQ 可以在尾部设置较宽的分段，而在数据密集区设置较细的分段，从而在不增加总 bit-width 的前提下显著降低量化误差。
+Percentile 方法对 PLQ 尤为重要，因为 outlier 的分布直接决定了断点应该放在哪里。如果 outlier 集中在尾部，PLQ 可以在尾部设置较宽的分段，而在数据密集区设置较细的分段，从而在不增加总 bit-width 的前提下显著降低量化误差。此外，PLQ 的 calibration 还需要考虑各分段之间的连续性约束：相邻分段的量化函数在断点处应保证输出一致，否则会在推理过程中引入额外的分段边界误差。这一约束使得 PLQ 的标定问题比 uniform quantization 的标定问题更具结构性。
 
 ### VQ 与 Calibration
 
-VQ（Vector Quantization）方法的 calibration 目标与标定方法有本质不同：VQ 不是为每个标量找 scale，而是为**向量码本（codebook）**优化。以 AQLM 为例，其 calibration 过程是一个交替优化：
+VQ（Vector Quantization）方法的 calibration 目标与标量量化有本质不同：VQ 不是为每个标量找 scale，而是为**向量码本（codebook）**优化。以 AQLM 为例，其 calibration 过程是一个交替优化：
 
 1. 固定 codebook，为每个权重向量分配最优码字（assignment）。
 2. 固定 assignment，以 closed-form 更新 codebook 条目。
 
-这个过程与 AdaRound 的"soft → hard"思路异曲同工：AQLM 在优化 codebook 时允许连续的中间状态，最终收敛到离散的码字分配。
+这个过程与 AdaRound 的"soft 到 hard"思路异曲同工：AQLM 在优化 codebook 时允许连续的中间状态，最终收敛到离散的码字分配。
 
 ### Rounding 在 PLQ 与 VQ 中的差异
 
-- **PLQ 中的 rounding**：在每个分段内部，PLQ 通常仍使用 round-to-nearest。理论上，AdaRound 可以扩展到 PLQ（即为每个分段内的每个权重学习独立的 rounding 决策），但文献中很少这样做，主要原因是 PLQ 的分段结构已经显著降低了舍入误差，进一步优化的收益递减。
-- **VQ 中的 rounding**：VQ 没有传统意义上的"rounding"，取而代之的是 **assignment**（将权重向量映射到最近的 codebook 条目）。AdaRound 的 VQ 类比物将是：先学习"soft assignment"（如用注意力权重混合多个码字），然后在最后硬化为单一码字分配。这正是一些近期 VQ 方法的探索方向。
+- **PLQ 中的 rounding**：在每个分段内部，PLQ 通常仍使用 round-to-nearest。理论上，AdaRound 可以扩展到 PLQ（即为每个分段内的每个权重学习独立的 rounding 决策），但文献中很少这样做，主要原因是 PLQ 的分段结构已经显著降低了舍入误差，进一步优化的收益递减。从另一个角度看，PLQ 的分段边界本身已经提供了一种"粗粒度rounding"：权重根据大小被分配到不同分段，再在段内执行细粒度舍入，这种两级结构在多数场景下已足够高效。
+- **VQ 中的 rounding**：VQ 没有传统意义上的"rounding"，取而代之的是 **assignment**（将权重向量映射到最近的 codebook 条目）。AdaRound 的 VQ 类比物将是：先学习"soft assignment"（如用注意力权重混合多个码字），然后在最后硬化为单一码字分配。这正是一些近期 VQ 方法的探索方向。与 PLQ 不同，VQ 的 assignment 决策空间更大：每个向量可以选择码本中的任意条目，而非仅仅"向上或向下"两个方向，因此 VQ 的 soft-to-hard 优化通常需要更复杂的松弛策略（如 straight-through estimator 或 Gumbel-softmax）。
 
 ### GPTQ 的通用性
 
@@ -121,10 +121,11 @@ GPTQ 的 OBS 重构框架与量化器的具体形式无关。对于 PLQ，GPTQ �
 | AdaRound | 为每个权重学习二进制舍入决策，通过 soft mask 连续优化 |
 | BRECQ | 以 block 为单位量化并重构，利用 Fisher 信息保护重要权重 |
 | GPTQ | 逐权重量化 + OBS 更新未量化权重，quantizer-agnostic 的重构方法 |
-| Soft → Hard | AdaRound 与 VQ 共用的优化技巧：先连续松弛，再离散硬化 |
+| Soft 到 Hard | AdaRound 与 VQ 共用的优化技巧：先连续松弛，再离散硬化 |
 | Quantizer-agnostic | GPTQ 的特性：不依赖具体量化形式（uniform / PLQ / VQ 均可） |
 
 ### 与 VQ/PLQ 的交叉阅读
 
 - 若关注 PLQ 的断点选择策略，可延伸阅读 `context/outlier-aware-quant.md` 中关于 outlier 处理与分段设计的讨论。
-- 若关注 VQ 的码本优化与 assignment 机制，可结合 `context/ptq-vs-qat.md` 中关于 PTQ 与 QAT  trade-off 的分析，理解为什么 VQ 方法通常需要更复杂的 calibration 流程。
+- 若关注 VQ 的码本优化与 assignment 机制，可结合 `context/ptq-vs-qat.md` 中关于 PTQ 与 QAT trade-off 的分析，理解为什么 VQ 方法通常需要更复杂的 calibration 流程。
+- 若关注 GPTQ 的 OBS 公式推导与实现细节，建议直接阅读 Frantar et al. 的原始论文，其中详细说明了如何利用逆矩阵的递推更新将每行复杂度控制在 O(d^2)，其中 d 为输入维度。
