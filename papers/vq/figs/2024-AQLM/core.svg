@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650">
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#1e3a5f" />
+    </marker>
+  </defs>
+  <rect width="1200" height="650" fill="#ffffff"></rect>
+  <text x="500" y="54" font-family="sans-serif" font-size="24" fill="#1e40af" text-anchor="middle">AQLM: Additive Quantization for LLMs</text>
+  <text x="500" y="86" font-family="sans-serif" font-size="16" fill="#3b82f6" text-anchor="middle">Weight Matrix W ∈ R^{d_out × d_in}</text>
+  <rect x="340" y="100" width="320" height="140" fill="#dbeafe" stroke="#1e3a5f" stroke-width="2" rx="4"></rect>
+  <polyline points="340,130 660,130" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="6,4"></polyline>
+  <polyline points="340,160 660,160" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="6,4"></polyline>
+  <polyline points="340,190 660,190" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="6,4"></polyline>
+  <polyline points="340,220 660,220" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="6,4"></polyline>
+  <rect x="340" y="160" width="320" height="30" fill="#fed7aa" stroke="#c2410c" stroke-width="2" rx="4"></rect>
+  <text x="345" y="180.25" font-family="sans-serif" font-size="14" fill="#c2410c" text-anchor="start">W[i, :]</text>
+  <polyline points="500,242 500,280" fill="none" stroke="#1e3a5f" stroke-width="2" marker-end="url(#arrowhead)"></polyline>
+  <ellipse cx="500" cy="300" rx="20" ry="20" fill="#ffffff" stroke="#1e3a5f" stroke-width="2"></ellipse>
+  <text x="500" y="308" font-family="sans-serif" font-size="20" fill="#1e3a5f" text-anchor="middle">Σ</text>
+  <rect x="100" y="360" width="140" height="28" fill="#a7f3d0" stroke="#1e3a5f" stroke-width="2" rx="4"></rect>
+  <text x="170" y="379.25" font-family="sans-serif" font-size="14" fill="#047857" text-anchor="middle">C_1[I_1[i]]</text>
+  <polyline points="480,320 150,360" fill="none" stroke="#1e3a5f" stroke-width="2" marker-end="url(#arrowhead)"></polyline>
+  <rect x="280" y="360" width="140" height="28" fill="#a7f3d0" stroke="#1e3a5f" stroke-width="2" rx="4"></rect>
+  <text x="350" y="379.25" font-family="sans-serif" font-size="14" fill="#047857" text-anchor="middle">C_2[I_2[i]]</text>
+  <polyline points="490,320 340,360" fill="none" stroke="#1e3a5f" stroke-width="2" marker-end="url(#arrowhead)"></polyline>
+  <rect x="460" y="360" width="140" height="28" fill="#a7f3d0" stroke="#1e3a5f" stroke-width="2" rx="4"></rect>
+  <text x="530" y="379.25" font-family="sans-serif" font-size="14" fill="#047857" text-anchor="middle">C_3[I_3[i]]</text>
+  <polyline points="500,320 500,360" fill="none" stroke="#1e3a5f" stroke-width="2" marker-end="url(#arrowhead)"></polyline>
+  <rect x="640" y="360" width="140" height="28" fill="#a7f3d0" stroke="#1e3a5f" stroke-width="2" rx="4"></rect>
+  <text x="710" y="379.25" font-family="sans-serif" font-size="14" fill="#047857" text-anchor="middle">C_4[I_4[i]]</text>
+  <polyline points="520,320 670,360" fill="none" stroke="#1e3a5f" stroke-width="2" marker-end="url(#arrowhead)"></polyline>
+  <text x="800" y="380.75" font-family="sans-serif" font-size="18" fill="#64748b" text-anchor="start">...</text>
+  <rect x="860" y="360" width="140" height="28" fill="#a7f3d0" stroke="#1e3a5f" stroke-width="2" rx="4"></rect>
+  <text x="930" y="379.25" font-family="sans-serif" font-size="14" fill="#047857" text-anchor="middle">C_M[I_M[i]]</text>
+  <polyline points="520,320 900,360" fill="none" stroke="#1e3a5f" stroke-width="2" marker-end="url(#arrowhead)"></polyline>
+  <text x="550" y="414" font-family="sans-serif" font-size="14" fill="#64748b" text-anchor="middle">M codebooks</text>
+  <polyline points="50,440 1050,440" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="6,4"></polyline>
+  <text x="500" y="473" font-family="sans-serif" font-size="18" fill="#1e40af" text-anchor="middle">Layer-Specific Codebooks</text>
+  <rect x="120" y="500" width="160" height="50" fill="#ddd6fe" stroke="#1e3a5f" stroke-width="2" rx="4"></rect>
+  <text x="200" y="522" font-family="sans-serif" font-size="14" fill="#6d28d9" text-anchor="middle">Layer 1</text>
+  <text x="200" y="539.5" font-family="sans-serif" font-size="14" fill="#6d28d9" text-anchor="middle">Codebooks</text>
+  <rect x="320" y="500" width="160" height="50" fill="#fed7aa" stroke="#1e3a5f" stroke-width="2" rx="4"></rect>
+  <text x="400" y="522" font-family="sans-serif" font-size="14" fill="#c2410c" text-anchor="middle">Layer 2</text>
+  <text x="400" y="539.5" font-family="sans-serif" font-size="14" fill="#c2410c" text-anchor="middle">Codebooks</text>
+  <rect x="520" y="500" width="160" height="50" fill="#a7f3d0" stroke="#1e3a5f" stroke-width="2" rx="4"></rect>
+  <text x="600" y="522" font-family="sans-serif" font-size="14" fill="#047857" text-anchor="middle">Layer 3</text>
+  <text x="600" y="539.5" font-family="sans-serif" font-size="14" fill="#047857" text-anchor="middle">Codebooks</text>
+  <text x="700" y="531.75" font-family="sans-serif" font-size="18" fill="#64748b" text-anchor="start">...</text>
+  <rect x="760" y="500" width="160" height="50" fill="#fecaca" stroke="#1e3a5f" stroke-width="2" rx="4"></rect>
+  <text x="840" y="522" font-family="sans-serif" font-size="14" fill="#b91c1c" text-anchor="middle">Layer L</text>
+  <text x="840" y="539.5" font-family="sans-serif" font-size="14" fill="#b91c1c" text-anchor="middle">Codebooks</text>
+  <rect x="960" y="280" width="220" height="120" fill="#fef3c7" stroke="#1e3a5f" stroke-width="2" rx="4"></rect>
+  <text x="1070" y="306" font-family="sans-serif" font-size="16" fill="#b45309" text-anchor="middle">Codebook Config</text>
+  <text x="1070" y="331" font-family="sans-serif" font-size="13" fill="#374151" text-anchor="middle">M = 16 codebooks</text>
+  <text x="1070" y="347.25" font-family="sans-serif" font-size="13" fill="#374151" text-anchor="middle">K = 256 codewords</text>
+  <text x="1070" y="363.5" font-family="sans-serif" font-size="13" fill="#374151" text-anchor="middle">per layer</text>
+  <text x="1070" y="379.75" font-family="sans-serif" font-size="13" fill="#374151" text-anchor="middle"></text>
+  <text x="1070" y="396" font-family="sans-serif" font-size="13" fill="#374151" text-anchor="middle">per-layer, learned end-to-end</text>
+  <text x="500" y="598" font-family="sans-serif" font-size="18" fill="#1e40af" text-anchor="middle">W[i,:] ≈ Σ_{m=1}^{M} C_m[I_m[i]]</text>
+</svg>
