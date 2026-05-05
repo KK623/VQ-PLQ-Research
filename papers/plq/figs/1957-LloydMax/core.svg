@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="420" viewBox="40 20 740 420">
+<rect x="40" y="20" width="740" height="420" fill="#ffffff"/>
+<rect x="80" y="60" width="640" height="280" fill="#e3f2fd" stroke="#333333" stroke-width="1" rx="4"/>
+<text x="100" y="70" font-family="sans-serif" font-size="14" fill="#333333" text-anchor="start" dominant-baseline="hanging">Probability Density f(x)</text>
+<path d="M 100 320 L 700 320" fill="none" stroke="#333333" stroke-width="2"/>
+<text x="680" y="325" font-family="sans-serif" font-size="12" fill="#333333" text-anchor="start" dominant-baseline="hanging">x (value)</text>
+<path d="M 400 320 L 400 100" fill="none" stroke="#333333" stroke-width="2"/>
+<text x="405" y="325" font-family="sans-serif" font-size="12" fill="#333333" text-anchor="start" dominant-baseline="hanging">0</text>
+<path d="M 100 310 L 130 305 L 160 295 L 190 280 L 220 255 L 250 220 L 280 175 L 310 135 L 340 120 L 370 125 L 400 140 L 430 175 L 460 220 L 490 255 L 520 280 L 550 295 L 580 305 L 610 310 L 640 315 L 670 317 L 700 318" fill="none" stroke="#1565c0" stroke-width="2"/>
+<path d="M 220 100 L 220 320" fill="none" stroke="#2e7d32" stroke-width="2"/>
+<path d="M 280 100 L 280 320" fill="none" stroke="#2e7d32" stroke-width="2"/>
+<path d="M 340 100 L 340 320" fill="none" stroke="#2e7d32" stroke-width="2"/>
+<path d="M 460 100 L 460 320" fill="none" stroke="#2e7d32" stroke-width="2"/>
+<path d="M 520 100 L 520 320" fill="none" stroke="#2e7d32" stroke-width="2"/>
+<path d="M 580 100 L 580 320" fill="none" stroke="#2e7d32" stroke-width="2"/>
+<ellipse cx="250" cy="310" rx="5" ry="5" fill="#e65100" stroke="#e65100" stroke-width="2"/>
+<ellipse cx="310" cy="310" rx="5" ry="5" fill="#e65100" stroke="#e65100" stroke-width="2"/>
+<ellipse cx="400" cy="310" rx="5" ry="5" fill="#e65100" stroke="#e65100" stroke-width="2"/>
+<ellipse cx="490" cy="310" rx="5" ry="5" fill="#e65100" stroke="#e65100" stroke-width="2"/>
+<ellipse cx="550" cy="310" rx="5" ry="5" fill="#e65100" stroke="#e65100" stroke-width="2"/>
+<path d="M 250 310 L 310 310" fill="none" stroke="#e65100" stroke-width="2"/>
+<path d="M 310 310 L 390 310" fill="none" stroke="#e65100" stroke-width="2"/>
+<path d="M 400 310 L 480 310" fill="none" stroke="#e65100" stroke-width="2"/>
+<path d="M 490 310 L 540 310" fill="none" stroke="#e65100" stroke-width="2"/>
+<path d="M 550 310 L 590 310" fill="none" stroke="#e65100" stroke-width="2"/>
+<text x="350" y="340" font-family="sans-serif" font-size="12" fill="#2e7d32" text-anchor="middle" dominant-baseline="hanging">finer near zero</text>
+<text x="580" y="340" font-family="sans-serif" font-size="12" fill="#2e7d32" text-anchor="middle" dominant-baseline="hanging">coarser in tails</text>
+<text x="80" y="380" font-family="sans-serif" font-size="12" fill="#2e7d32" text-anchor="start" dominant-baseline="hanging">--- decision boundary</text>
+<text x="300" y="380" font-family="sans-serif" font-size="12" fill="#e65100" text-anchor="start" dominant-baseline="hanging">o  reconstruction level</text>
+<text x="520" y="380" font-family="sans-serif" font-size="12" fill="#1565c0" text-anchor="start" dominant-baseline="hanging">—  probability density</text>
+<defs><marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#333333"/></marker></defs>
+</svg>
