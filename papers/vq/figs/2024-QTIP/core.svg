@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1202" height="310" viewBox="0 95 1202 310">
+<rect x="0" y="95" width="1202" height="310" fill="#ffffff"/>
+<rect x="40" y="200" width="140" height="70" fill="#e3f2fd" stroke="#333333" stroke-width="2" rx="4"/>
+<text x="110" y="235" font-family="sans-serif" font-size="14" fill="#333333" text-anchor="middle" dominant-baseline="middle">Weight
+Sequence</text>
+<path d="M 182 235 L 240 235" fill="none" stroke="#333333" stroke-width="2" marker-end="url(#arrowhead)"/>
+<rect x="242" y="200" width="140" height="70" fill="#e8f5e9" stroke="#333333" stroke-width="2" rx="4"/>
+<text x="312" y="235" font-family="sans-serif" font-size="13" fill="#333333" text-anchor="middle" dominant-baseline="middle">Incoherence
+Processing
+(RHT)</text>
+<path d="M 384 235 L 440 235" fill="none" stroke="#333333" stroke-width="2" marker-end="url(#arrowhead)"/>
+<rect x="442" y="160" width="320" height="150" fill="#e8f5e9" stroke="#333333" stroke-width="2" rx="4"/>
+<text x="602" y="178" font-family="sans-serif" font-size="14" fill="#333333" text-anchor="middle" dominant-baseline="middle">Trellis-Coded Quantization (TCQ)</text>
+<ellipse cx="480" cy="210" rx="10" ry="10" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<ellipse cx="480" cy="250" rx="10" ry="10" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<ellipse cx="480" cy="290" rx="10" ry="10" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<ellipse cx="480" cy="330" rx="10" ry="10" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<ellipse cx="540" cy="210" rx="10" ry="10" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<ellipse cx="540" cy="250" rx="10" ry="10" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<ellipse cx="540" cy="290" rx="10" ry="10" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<ellipse cx="540" cy="330" rx="10" ry="10" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<ellipse cx="600" cy="210" rx="10" ry="10" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<ellipse cx="600" cy="250" rx="10" ry="10" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<ellipse cx="600" cy="290" rx="10" ry="10" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<ellipse cx="600" cy="330" rx="10" ry="10" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<ellipse cx="660" cy="210" rx="10" ry="10" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<ellipse cx="660" cy="250" rx="10" ry="10" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<ellipse cx="660" cy="290" rx="10" ry="10" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<ellipse cx="660" cy="330" rx="10" ry="10" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<ellipse cx="720" cy="210" rx="10" ry="10" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<ellipse cx="720" cy="250" rx="10" ry="10" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<ellipse cx="720" cy="290" rx="10" ry="10" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<ellipse cx="720" cy="330" rx="10" ry="10" fill="#ffffff" stroke="#333333" stroke-width="2"/>
+<path d="M 490 210 L 530 220" fill="none" stroke="#94a3b8" stroke-width="1"/>
+<path d="M 490 210 L 530 250" fill="none" stroke="#94a3b8" stroke-width="1"/>
+<path d="M 490 250 L 530 220" fill="none" stroke="#94a3b8" stroke-width="1"/>
+<path d="M 490 250 L 530 260" fill="none" stroke="#94a3b8" stroke-width="1"/>
+<path d="M 490 290 L 530 290" fill="none" stroke="#94a3b8" stroke-width="1"/>
+<path d="M 490 290 L 530 330" fill="none" stroke="#94a3b8" stroke-width="1"/>
+<path d="M 490 330 L 530 290" fill="none" stroke="#94a3b8" stroke-width="1"/>
+<path d="M 490 330 L 530 330" fill="none" stroke="#94a3b8" stroke-width="1"/>
+<path d="M 550 210 L 590 220" fill="none" stroke="#94a3b8" stroke-width="1"/>
+<path d="M 550 210 L 590 250" fill="none" stroke="#94a3b8" stroke-width="1"/>
+<path d="M 610 210 L 650 210" fill="none" stroke="#94a3b8" stroke-width="1"/>
+<path d="M 610 210 L 650 250" fill="none" stroke="#94a3b8" stroke-width="1"/>
+<path d="M 670 210 L 710 250" fill="none" stroke="#94a3b8" stroke-width="1"/>
+<path d="M 670 250 L 710 250" fill="none" stroke="#94a3b8" stroke-width="1"/>
+<path d="M 480 210 L 520 250" fill="none" stroke="#dc2626" stroke-width="3"/>
+<path d="M 540 250 L 580 250" fill="none" stroke="#dc2626" stroke-width="3"/>
+<path d="M 600 250 L 640 290" fill="none" stroke="#dc2626" stroke-width="3"/>
+<path d="M 660 290 L 700 330" fill="none" stroke="#dc2626" stroke-width="3"/>
+<text x="500" y="345" font-family="sans-serif" font-size="12" fill="#dc2626" text-anchor="start" dominant-baseline="hanging">Viterbi optimal path (red)</text>
+<path d="M 764 235 L 820 235" fill="none" stroke="#333333" stroke-width="2" marker-end="url(#arrowhead)"/>
+<rect x="822" y="200" width="140" height="70" fill="#e8f5e9" stroke="#333333" stroke-width="2" rx="4"/>
+<text x="892" y="235" font-family="sans-serif" font-size="13" fill="#333333" text-anchor="middle" dominant-baseline="middle">Inverse RHT
+(Dequantization)</text>
+<path d="M 964 235 L 1020 235" fill="none" stroke="#333333" stroke-width="2" marker-end="url(#arrowhead)"/>
+<rect x="1022" y="200" width="140" height="70" fill="#fff3e0" stroke="#333333" stroke-width="2" rx="4"/>
+<text x="1092" y="235" font-family="sans-serif" font-size="14" fill="#333333" text-anchor="middle" dominant-baseline="middle">Reconstructed
+Weights</text>
+<text x="110" y="175" font-family="sans-serif" font-size="12" fill="#64748b" text-anchor="middle" dominant-baseline="hanging">Input</text>
+<text x="312" y="175" font-family="sans-serif" font-size="12" fill="#64748b" text-anchor="middle" dominant-baseline="hanging">Preprocess</text>
+<text x="602" y="135" font-family="sans-serif" font-size="12" fill="#64748b" text-anchor="middle" dominant-baseline="hanging">Quantize</text>
+<text x="892" y="175" font-family="sans-serif" font-size="12" fill="#64748b" text-anchor="middle" dominant-baseline="hanging">Postprocess</text>
+<text x="1092" y="175" font-family="sans-serif" font-size="12" fill="#64748b" text-anchor="middle" dominant-baseline="hanging">Output</text>
+<defs><marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#333333"/></marker></defs>
+</svg>
